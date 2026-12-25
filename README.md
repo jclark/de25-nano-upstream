@@ -26,7 +26,7 @@ All of these patches except the ones marked "No" are on the branch
 <tr><th colspan="4" align="left">Reliability</th></tr>
 <tr>
 <td><a id="agilex5-sd-smmu" href="https://github.com/jclark/linux/tree/agilex5-sd-smmu/sd-bypass">kernel/agilex5-sd-smmu</a></td>
-<td>Not sent: in progress</td>
+<td>Not yet sent: in progress</td>
 <td>No</td>
 <td>SD card transfers sometimes fail with an SMMU translation fault on a page that Linux has just mapped. A retry usually hides it, but one board lost its root file system. The cause in the hardware is not known. These patches avoid the fault by making the SD host bypass translation. In a test designed to provoke the fault, it occurred in 7 of 20 boots without them and in none of 20 with them.</td>
 </tr>
@@ -93,14 +93,14 @@ All of these patches except the ones marked "No" are on the branch
 </tr>
 <tr>
 <td><a id="dwmac-socfpga-crosststamp-extts" href="https://github.com/jclark/linux/tree/dwmac-socfpga-crosststamp-extts/series">kernel/dwmac-socfpga-crosststamp-extts</a></td>
-<td>Not sent: in progress</td>
+<td>Not yet sent: in progress</td>
 <td>Yes</td>
 <td>At present a cross-timestamp fails while external timestamps are in use. These patches let both work at once.</td>
 </tr>
 <tr><th colspan="4" align="left">FPGA and flash</th></tr>
 <tr>
 <td><a id="de25-nano-qspi" href="https://github.com/jclark/linux/tree/de25-nano-qspi/for-next">kernel/de25-nano-qspi</a></td>
-<td>Not sent: in progress</td>
+<td>Not yet sent: in progress</td>
 <td>Earlier version</td>
 <td>Describes the boot flash, so that Linux can read and write it when the FPGA image gives the SoC access. It works together with a <a href="#socfpga-qspi-handoff">U-Boot patch</a>.</td>
 </tr>
@@ -142,7 +142,7 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 <tr><th colspan="4" align="left">Needed to boot from an SD card with factory flash</th></tr>
 <tr>
 <td><a id="agilex5-spl-handoff" href="https://github.com/jclark/u-boot/tree/agilex5-spl-handoff/next">u-boot/agilex5-spl-handoff</a></td>
-<td>Not sent: ready</td>
+<td>Not yet sent: ready</td>
 <td>Yes, from Terasic</td>
 <td>The SPL in flash passes on the size of the memory at a fixed address. Upstream U-Boot looks for it at a different address from the one that Terasic’s SPL uses.</td>
 </tr>
@@ -160,19 +160,19 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 </tr>
 <tr>
 <td><a id="socfpga-qspi-ownership" href="https://github.com/jclark/u-boot/tree/socfpga-qspi-ownership/next">u-boot/socfpga-qspi-ownership</a></td>
-<td>Not sent: ready</td>
+<td>Not yet sent: ready</td>
 <td>Earlier version</td>
 <td>With the factory flash image, the Secure Device Manager (SDM) keeps the flash to itself. U-Boot crashes if it touches the flash controller. This makes U-Boot leave the controller alone.</td>
 </tr>
 <tr>
 <td><a id="agilex5-efi-loader" href="https://github.com/jclark/u-boot/tree/agilex5-efi-loader/next">u-boot/agilex5-efi-loader</a></td>
-<td>Not sent: ready</td>
+<td>Not yet sent: ready</td>
 <td>No</td>
 <td>Fedora and many other distributions start through EFI, which is turned off for this board.</td>
 </tr>
 <tr>
 <td><a id="socfpga-soc64-fdtfile" href="https://github.com/jclark/u-boot/tree/socfpga-soc64-fdtfile/next">u-boot/socfpga-soc64-fdtfile</a></td>
-<td>Not sent: in progress</td>
+<td>Not yet sent: in progress</td>
 <td>No</td>
 <td>Tells U-Boot the name of the board’s device tree in Linux, so that it can find the one that a distribution installs.</td>
 </tr>
@@ -191,7 +191,7 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 </tr>
 <tr>
 <td><a id="mmc-spl-uhs-disable" href="https://github.com/jclark/u-boot/tree/mmc-spl-uhs-disable/next">u-boot/mmc-spl-uhs-disable</a></td>
-<td>Not sent: ready</td>
+<td>Not yet sent: ready</td>
 <td>No</td>
 <td>The same change as for U-Boot itself above, in the SPL. The two will be sent together as version 2.</td>
 </tr>
@@ -204,13 +204,13 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 </tr>
 <tr>
 <td><a id="socfpga-sdm-flash" href="https://github.com/jclark/u-boot/tree/socfpga-sdm-flash/next">u-boot/socfpga-sdm-flash</a></td>
-<td>Not sent: in progress</td>
+<td>Not yet sent: in progress</td>
 <td>Earlier version</td>
 <td>Lets owners back up and update a factory board’s flash from U-Boot, without JTAG or Altera’s tools.</td>
 </tr>
 <tr>
 <td><a id="socfpga-qspi-handoff" href="https://github.com/jclark/u-boot/tree/socfpga-qspi-handoff/next">u-boot/socfpga-qspi-handoff</a></td>
-<td>Not sent: in progress</td>
+<td>Not yet sent: in progress</td>
 <td>Earlier version</td>
 <td>Tells Linux when it can use the flash. Linux cannot find out for itself. It works together with a <a href="#de25-nano-qspi">Linux patch</a>.</td>
 </tr>
@@ -229,13 +229,13 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 </tr>
 <tr>
 <td><a id="gpt-partitions" href="https://github.com/jclark/u-boot/tree/gpt-partitions/next">u-boot/gpt-partitions</a></td>
-<td>Not sent: in progress</td>
+<td>Not yet sent: in progress</td>
 <td>No</td>
 <td>Lets U-Boot use SD cards partitioned with GPT as well as MBR.</td>
 </tr>
 <tr>
 <td><a id="agilex5-bootargs" href="https://github.com/jclark/u-boot/tree/agilex5-bootargs/next">u-boot/agilex5-bootargs</a></td>
-<td>Not sent: in progress</td>
+<td>Not yet sent: in progress</td>
 <td>No</td>
 <td>The default kernel command line is for a different board, and uses only one CPU. Distributions normally replace it.</td>
 </tr>
