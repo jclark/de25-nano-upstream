@@ -5,6 +5,7 @@ I have been working to get the [Terasic DE25-Nano](https://www.terasic.com.tw/) 
 - [Linux kernel](#kernel) — device tree, reliability fixes, Ethernet PTP timing, flash access and HDMI
 - [U-Boot](#u-boot) — SD card and EFI booting, flash access and replacing the first-stage loader (SPL)
 - [TF-A](#tf-a) — Ethernet PTP clock selection and Secure Device Manager (SDM) fixes
+- [openFPGALoader](#openfpgaloader) — booting the board over JTAG
 - [Fedora](#fedora) — packaging changes needed for a stock Fedora image to boot on a board with its factory flash
 
 This work is used by [de25-nano-debian](https://github.com/jclark/de25-nano-debian), which puts everything together into a convenient-to-use Debian image and APT repository that you can install now. Because much of the board's hardware is wired to the FPGA, making full use of it also needs an [FPGA image](#fpga-image); `de25-nano-debian` includes one built to work with these upstream drivers.
@@ -280,6 +281,55 @@ Upstream v2.16.0 can be built for the board with `PLAT=agilex5 SOCFPGA_UART_CONF
 <td>TBD</td>
 <td>Yes, from Altera</td>
 <td>Fixes a race in which a request to the SDM could time out or lose its reply.</td>
+</tr>
+</tbody>
+</table>
+
+## openFPGALoader
+
+[openFPGALoader](https://github.com/trabucayre/openFPGALoader) is an open source tool for programming FPGAs. With the patches below, it can boot the board over JTAG through the onboard USB-Blaster III, without Quartus and without writing to flash. [Issue 799](https://github.com/trabucayre/openFPGALoader/issues/799) describes the work, and all the patches are collected on [`de25-test`](https://github.com/jclark/openFPGALoader/tree/de25-test).
+
+<table>
+<thead valign="bottom">
+<tr><th width="24%">Patch</th><th width="13%">Upstream status</th><th width="63%">What it does</th></tr>
+</thead>
+<tbody valign="baseline">
+<tr><th colspan="3" align="left">Needed to boot the board over JTAG</th></tr>
+<tr>
+<td><a id="de25nano" href="https://github.com/trabucayre/openFPGALoader/pull/800">openfpgaloader/de25nano</a></td>
+<td>Submitted on 2026-12-26</td>
+<td>Adds the board, its onboard USB-Blaster III and its FPGA, so that <code>-b de25nano</code> works.</td>
+</tr>
+<tr>
+<td><a id="agilex-rescan" href="https://github.com/trabucayre/openFPGALoader/pull/801">openfpgaloader/agilex-rescan</a></td>
+<td>Submitted on 2026-12-26</td>
+<td>The Arm debug port can disappear from the JTAG chain when configuration starts, which changes the length of the chain. This scans the chain again.</td>
+</tr>
+<tr>
+<td><a id="agilex-timeout" href="https://github.com/trabucayre/openFPGALoader/pull/802">openfpgaloader/agilex-timeout</a></td>
+<td>Submitted on 2026-12-26</td>
+<td>Loading an image gave up too early, because the limit on waiting for the Secure Device Manager (SDM) was a number of polls instead of a time.</td>
+</tr>
+<tr><th colspan="3" align="left">Other fixes</th></tr>
+<tr>
+<td><a id="agilex-flow-width" href="https://github.com/trabucayre/openFPGALoader/pull/803">openfpgaloader/agilex-flow-width</a></td>
+<td>Submitted on 2026-12-26</td>
+<td>The first flow control request was 3 bits too short, so it was misaligned.</td>
+</tr>
+<tr>
+<td><a id="agilex-verbose" href="https://github.com/trabucayre/openFPGALoader/pull/804">openfpgaloader/agilex-verbose</a></td>
+<td>Submitted on 2026-12-26</td>
+<td>With the verbose option, the bits of each byte in the image were reversed.</td>
+</tr>
+<tr>
+<td><a id="agilex-program-error" href="https://github.com/trabucayre/openFPGALoader/pull/805">openfpgaloader/agilex-program-error</a></td>
+<td>Submitted on 2026-12-26</td>
+<td>The command reported success even when programming had failed.</td>
+</tr>
+<tr>
+<td><a id="agilex-poll-tdi" href="https://github.com/trabucayre/openFPGALoader/pull/806">openfpgaloader/agilex-poll-tdi</a></td>
+<td>Submitted on 2026-12-26</td>
+<td>Programming through the <code>remote-bitbang</code> interface crashed with a null pointer.</td>
 </tr>
 </tbody>
 </table>
