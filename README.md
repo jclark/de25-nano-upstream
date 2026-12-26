@@ -179,7 +179,7 @@ U-Boot's `next` branch already has support for the board; the patches below fix 
 </tr>
 <tr>
 <td><a id="socfpga-soc64-fdtfile" href="https://github.com/jclark/u-boot/tree/socfpga-soc64-fdtfile/next">u-boot/socfpga-soc64-fdtfile</a></td>
-<td>Not yet sent: in progress</td>
+<td>Not yet sent: ready</td>
 <td>No</td>
 <td>Tells U-Boot the name of the board’s device tree in Linux, so that it can find the one that a distribution installs.</td>
 </tr>
