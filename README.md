@@ -13,9 +13,7 @@ Patches listed below are by me unless marked otherwise.
 
 ## Kernel
 
-The board's device tree is merged for Linux 7.5.
-All of these patches except the ones marked "No" are on the branch
-[`de25-nano-mainline/v7.4`](https://github.com/jclark/linux/tree/de25-nano-mainline/v7.4), which the APT kernel is built from.
+The board's device tree is merged for Linux 7.5. All of the patches below except those marked "No" are on the [`de25-nano-mainline/v7.4`](https://github.com/jclark/linux/tree/de25-nano-mainline/v7.4) branch that the APT kernel is built from.
 
 <table>
 <thead valign="bottom">
@@ -34,7 +32,7 @@ All of these patches except the ones marked "No" are on the branch
 <td><a id="agilex5-sd-smmu" href="https://github.com/jclark/linux/tree/agilex5-sd-smmu/sd-bypass">kernel/agilex5-sd-smmu</a></td>
 <td>Not yet sent: in progress</td>
 <td>No</td>
-<td>SD card transfers sometimes fail with an SMMU translation fault on a page that Linux has just mapped. A retry usually hides it, but one board lost its root file system. The cause in the hardware is not known. These patches avoid the fault by making the SD host bypass translation. In a test designed to provoke the fault, it occurred in 7 of 20 boots without them and in none of 20 with them.</td>
+<td>SD card transfers sometimes fail with an SMMU translation fault on a newly mapped page; retries usually hide this, but one board lost its root file system. The underlying hardware cause is unknown, so these patches work around it by making the SD host bypass SMMU translation. In a test designed to provoke the fault, it occurred in 7 of 20 boots without the patches and in none of 20 with them.</td>
 </tr>
 <tr>
 <td><a id="stmmac-socfpga-sph-fragments" href="https://git.kernel.org/torvalds/c/aad22dd62f2e">kernel/stmmac-socfpga-sph-fragments</a></td>
@@ -140,9 +138,7 @@ All of these patches except the ones marked "No" are on the branch
 
 ## U-Boot
 
-U-Boot's `next` branch already supports the board. These patches fix problems found when using it.
-All of them are on the branch [`de25-nano-mainline/next`](https://github.com/jclark/u-boot/tree/de25-nano-mainline/next).
-The APT package still uses Terasic's U-Boot 2025.01, which does not have all of these problems.
+U-Boot's `next` branch already has support for the board; the patches below fix the problems I ran into when using it, and are all collected on [`de25-nano-mainline/next`](https://github.com/jclark/u-boot/tree/de25-nano-mainline/next). The APT package still uses Terasic's U-Boot 2025.01 fork, which does not share all of these problems.
 
 <table>
 <thead valign="bottom">
@@ -172,7 +168,7 @@ The APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 <td><a id="socfpga-qspi-ownership" href="https://github.com/jclark/u-boot/tree/socfpga-qspi-ownership/next">u-boot/socfpga-qspi-ownership</a></td>
 <td>Not yet sent: ready</td>
 <td>Earlier version</td>
-<td>With the factory flash image, the Secure Device Manager (SDM) keeps the flash to itself. U-Boot crashes if it touches the flash controller. This makes U-Boot leave the controller alone.</td>
+<td>With the factory flash image, the Secure Device Manager (SDM) keeps exclusive ownership of the flash, causing U-Boot to crash if it touches the flash controller. This makes U-Boot leave the controller alone.</td>
 </tr>
 <tr>
 <td><a id="agilex5-efi-loader" href="https://github.com/jclark/u-boot/tree/agilex5-efi-loader/next">u-boot/agilex5-efi-loader</a></td>
@@ -210,7 +206,7 @@ The APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 <td><a id="cadence-qspi-phy-config" href="https://lore.kernel.org/u-boot/20261223113857.2638904-1-jjc@jclark.com/">u-boot/cadence-qspi-phy-config</a></td>
 <td>Submitted on 2026-12-23</td>
 <td>No</td>
-<td>With a flash image that gives the SoC access to the flash, U-Boot crashes and resets the board. A recent change to the driver writes to a register that Agilex 5 does not have.</td>
+<td>With a flash image that gives the SoC access to the flash, U-Boot crashes and resets the board because a recent driver change writes to a register that Agilex 5 does not have.</td>
 </tr>
 <tr>
 <td><a id="socfpga-sdm-flash" href="https://github.com/jclark/u-boot/tree/socfpga-sdm-flash/next">u-boot/socfpga-sdm-flash</a></td>
@@ -222,14 +218,14 @@ The APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 <td><a id="socfpga-qspi-handoff" href="https://github.com/jclark/u-boot/tree/socfpga-qspi-handoff/next">u-boot/socfpga-qspi-handoff</a></td>
 <td>Not yet sent: in progress</td>
 <td>Earlier version</td>
-<td>Tells Linux when it can use the flash. Linux cannot find out for itself. It works together with a <a href="#de25-nano-qspi">Linux patch</a>.</td>
+<td>Tells Linux when it is allowed to use the flash—something Linux cannot determine on its own—working together with the matching <a href="#de25-nano-qspi">Linux patch</a>.</td>
 </tr>
 <tr><th colspan="4" align="left">Other fixes</th></tr>
 <tr>
 <td><a id="de25-nano-hps-led" href="https://lore.kernel.org/u-boot/20261223113853.2638863-1-jjc@jclark.com/">u-boot/de25-nano-hps-led</a></td>
 <td>Submitted on 2026-12-23</td>
 <td>Earlier version</td>
-<td>The device tree described three LEDs of a different board. This describes the one that the DE25-Nano has.</td>
+<td>Replaces the three LEDs copied from another board’s device tree with the single LED that the DE25-Nano actually has.</td>
 </tr>
 <tr>
 <td><a id="de25-nano-phy-address" href="https://github.com/jclark/u-boot/tree/de25-nano-phy-address/next">u-boot/de25-nano-phy-address</a></td>
@@ -254,9 +250,7 @@ The APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 
 ## TF-A
 
-Upstream v2.16.0 can be built for this board with `PLAT=agilex5 SOCFPGA_UART_CONFIG=1`.
-I have run it with these four patches, but not yet without them. They should not be needed just to boot.
-The APT package still uses Altera's 2.15.0 branch.
+Upstream v2.16.0 can be built for the board with `PLAT=agilex5 SOCFPGA_UART_CONFIG=1`. None of the four patches below should be needed just to boot, though I have only tested v2.16.0 with them applied so far; the APT package still uses Altera's 2.15.0 branch.
 
 <table>
 <thead valign="bottom">
@@ -273,7 +267,7 @@ The APT package still uses Altera's 2.15.0 branch.
 <td><a id="cmd-desc-wrap" href="https://github.com/jclark/de25-nano-debian/blob/v0.5/u-boot/tf-a-cmd-desc-wrap.patch">tf-a/cmd-desc-wrap</a><br><i>by <a href="https://github.com/A-H-Technology/nixos-fpga">nixos-fpga</a></i></td>
 <td>TBD</td>
 <td>Yes</td>
-<td>When Linux reads the sensors while an FPGA design is being loaded, requests to the SDM can all start to fail until the next reset. TF-A stops finding free slots in its queue.</td>
+<td>When Linux reads the sensors while an FPGA design is being loaded, TF-A can stop finding free slots in its queue, causing all subsequent SDM requests to fail until reset.</td>
 </tr>
 <tr>
 <td><a id="async-poll-pending" href="https://github.com/altera-fpga/arm-trusted-firmware/commit/6152b407e420">tf-a/async-poll-pending</a><br><i>by Tze Yee Ng, Altera</i></td>
@@ -292,18 +286,35 @@ The APT package still uses Altera's 2.15.0 branch.
 
 ## Fedora
 
-The aim is for a stock Fedora image to boot on a board with its factory flash.
-Fedora 45 Minimal has booted from an SD card through its own EFI loader and GRUB,
-with my kernel, U-Boot, TF-A and flash image.
-I have not yet tested it with the factory flash image or with a kernel in Fedora's configuration.
-Nothing has been requested from Fedora yet.
+The goal is for a stock Fedora image to boot on a board with its factory flash. So far, Fedora 45 Minimal boots from an SD card via its own EFI loader and GRUB using my kernel, U-Boot, TF-A and flash image, though I have not yet tested it with the factory flash or Fedora's kernel configuration. Nothing has been requested from Fedora yet.
 
-| Package | Change needed | Depends on |
-|---|---|---|
-| [kernel](https://src.fedoraproject.org/rpms/kernel) | Enable `CONFIG_ARCH_INTEL_SOCFPGA` on arm64, with the clock, system manager and Ethernet (`DWMAC_SOCFPGA`) drivers that go with it, and ship the board's device tree | Linux 7.5 |
-| [arm-trusted-firmware](https://src.fedoraproject.org/rpms/arm-trusted-firmware) | Build BL31 for the board, with the options [above](#tf-a) | TF-A 2.16.0 |
-| [uboot-tools](https://src.fedoraproject.org/rpms/uboot-tools) | Build `socfpga_agilex5_de25_nano` and package its `u-boot.itb` | A U-Boot release with the board, expected to be v2027.04, and the first group of [U-Boot patches](#u-boot) |
-| [arm-image-installer](https://github.com/fedora-arm/arm-image-installer) | Add the board, copying `u-boot.itb` to the first FAT partition | uboot-tools |
+<table>
+<thead valign="bottom">
+<tr><th width="24%">Package</th><th width="48%">Change needed</th><th width="28%">Depends on</th></tr>
+</thead>
+<tbody valign="baseline">
+<tr>
+<td><a href="https://src.fedoraproject.org/rpms/kernel">kernel</a></td>
+<td>Enable <code>CONFIG_ARCH_INTEL_SOCFPGA</code> and <code>CONFIG_GPIO_ALTERA</code> (for HDLCD) on arm64</td>
+<td>Linux 7.5</td>
+</tr>
+<tr>
+<td><a href="https://src.fedoraproject.org/rpms/arm-trusted-firmware">arm-trusted-firmware</a></td>
+<td>Build BL31 for the board, with the options <a href="#tf-a">above</a></td>
+<td>TF-A 2.16.0</td>
+</tr>
+<tr>
+<td><a href="https://src.fedoraproject.org/rpms/uboot-tools">uboot-tools</a></td>
+<td>Build <code>socfpga_agilex5_de25_nano</code> and package its <code>u-boot.itb</code></td>
+<td>A U-Boot release with the board, expected to be v2027.04, and the first group of <a href="#u-boot">U-Boot patches</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/fedora-arm/arm-image-installer">arm-image-installer</a></td>
+<td>Add the board, copying <code>u-boot.itb</code> to the first FAT partition</td>
+<td>uboot-tools</td>
+</tr>
+</tbody>
+</table>
 
 ## FPGA image
 
@@ -316,6 +327,4 @@ Much of the board's hardware is wired to the FPGA, so Linux needs an FPGA design
 - an Ethernet PTP clock that can follow a 10 MHz reference on a header pin
 - HDMI at a fixed 1080p60
 
-Next is an HDMI display controller compatible with Arm's HDLCD, which the kernel already has a driver for.
-It chooses its mode from what the monitor supports, up to 1080p60, and keeps its frame buffers in the FPGA's own memory.
-It works on the board and is on the [`hdlcd` branch](https://github.com/jclark/de25-nano-debian/blob/hdlcd/plan/hdlcd.md), but not in a release yet.
+To replace the fixed-1080p60 HDMI output, I have implemented an Arm HDLCD-compatible display controller on the [`hdlcd` branch](https://github.com/jclark/de25-nano-debian/blob/hdlcd/plan/hdlcd.md). It uses the kernel's existing HDLCD driver, selects a display mode supported by the monitor up to 1080p60 and keeps its frame buffers in the FPGA's own memory; it works on the board, though it is not in a release yet.
