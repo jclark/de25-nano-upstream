@@ -22,7 +22,7 @@ The board's device tree is merged for Linux 7.5. All of the patches below except
 <tbody valign="baseline">
 <tr><th colspan="4" align="left">Needed to boot</th></tr>
 <tr>
-<td><a id="de25-nano-dts" href="https://lore.kernel.org/r/20261126-de25-nano-v2-0-02e43ba72681@gmail.com">kernel/de25-nano-dts</a><br><i>by Alexandra Østermark</i></td>
+<td><a id="de25-nano-dts" href="https://lore.kernel.org/r/20261126-de25-nano-v2-0-02e43ba72681@gmail.com">kernel/de25-nano-dts</a><br>by Alexandra Østermark</td>
 <td>Merged for v7.5</td>
 <td>Yes</td>
 <td>The device tree for the board. With it, a mainline kernel boots from the SD card, with Ethernet and a serial console. The series also gives Agilex 5 an interrupt for replies from the Secure Device Manager (SDM), which loads FPGA designs and reads the sensors.</td>
@@ -41,7 +41,7 @@ The board's device tree is merged for Linux 7.5. All of the patches below except
 <td>Received IPv4 fragments were corrupted, which could corrupt downloads. This turns off the Ethernet feature that caused it.</td>
 </tr>
 <tr>
-<td><a id="socfpga-hwmon-job-id" href="https://github.com/A-H-Technology/nixos-fpga/blob/HEAD/terasic/de25-nano/kernel/mainline/0006-hwmon-socfpga-keep-a-timed-out-request-s-job-ID-until-the-SDM-answers.patch">kernel/socfpga-hwmon-job-id</a><br><i>by Alexandra Østermark, from <a href="https://github.com/A-H-Technology/nixos-fpga">nixos-fpga</a></i></td>
+<td><a id="socfpga-hwmon-job-id" href="https://github.com/A-H-Technology/nixos-fpga/blob/HEAD/terasic/de25-nano/kernel/mainline/0006-hwmon-socfpga-keep-a-timed-out-request-s-job-ID-until-the-SDM-answers.patch">kernel/socfpga-hwmon-job-id</a><br>by Alexandra Østermark, from <a href="https://github.com/A-H-Technology/nixos-fpga">nixos-fpga</a></td>
 <td>TBD</td>
 <td>Yes</td>
 <td>After one voltage or temperature reading timed out, every later reading returned the value of the previous sensor.</td>
@@ -66,7 +66,7 @@ The board's device tree is merged for Linux 7.5. All of the patches below except
 <td>Turning off a PPS output left it producing about 15 pulses a second.</td>
 </tr>
 <tr>
-<td><a id="stmmac-xgmac-extts" href="https://lore.kernel.org/r/cover.1797505982.git.jjc@jclark.com">kernel/stmmac-xgmac-extts</a><br><i>by Zxyan Zhu and me</i></td>
+<td><a id="stmmac-xgmac-extts" href="https://lore.kernel.org/r/cover.1797505982.git.jjc@jclark.com">kernel/stmmac-xgmac-extts</a><br>by Zxyan Zhu and me</td>
 <td>Merged for v7.5</td>
 <td>Yes</td>
 <td>External timestamps could be requested but never arrived. With these patches the Ethernet clock can timestamp a PPS signal in hardware.</td>
@@ -84,7 +84,7 @@ The board's device tree is merged for Linux 7.5. All of the patches below except
 <td>The device tree property for running the Ethernet clock from an FPGA clock had no effect on these SoCs. With it fixed, the clock can follow a 10 MHz reference. On Agilex 5 this also needs a <a href="#agilex5-tsn-global">TF-A patch</a>.</td>
 </tr>
 <tr>
-<td><a id="dwmac-socfpga-crosststamp-atsns" href="https://git.kernel.org/torvalds/c/ae7f8a02ab65">kernel/dwmac-socfpga-crosststamp-atsns</a><br><i>by Zxyan Zhu</i></td>
+<td><a id="dwmac-socfpga-crosststamp-atsns" href="https://git.kernel.org/torvalds/c/ae7f8a02ab65">kernel/dwmac-socfpga-crosststamp-atsns</a><br>by Zxyan Zhu</td>
 <td>Merged for v7.5</td>
 <td>Yes</td>
 <td>Fixes races in hardware cross-timestamps, which read the Ethernet clock and the CPU counter at the same instant (<code>PTP_SYS_OFFSET_PRECISE</code>).</td>
@@ -109,7 +109,7 @@ The board's device tree is merged for Linux 7.5. All of the patches below except
 <td>Describes the boot flash, so that Linux can read and write it when the FPGA image gives the SoC access. It works together with a <a href="#socfpga-qspi-handoff">U-Boot patch</a>.</td>
 </tr>
 <tr>
-<td><a id="of-configfs" href="https://github.com/jclark/linux/blob/de25-nano-mainline/v7.4/drivers/of/configfs.c">kernel/of-configfs</a><br><i>by Pantelis Antoniou, from Altera’s kernel</i></td>
+<td><a id="of-configfs" href="https://github.com/jclark/linux/blob/de25-nano-mainline/v7.4/drivers/of/configfs.c">kernel/of-configfs</a><br>by Pantelis Antoniou, from Altera’s kernel</td>
 <td>TBD</td>
 <td>Yes</td>
 <td>Lets Linux load an FPGA design while it is running, with an overlay that describes the new hardware. This has long been outside mainline.</td>
@@ -122,13 +122,13 @@ The board's device tree is merged for Linux 7.5. All of the patches below except
 </tr>
 <tr><th colspan="4" align="left">HDMI, using the kernel’s HDLCD display driver</th></tr>
 <tr>
-<td><a id="hdlcd-bridge" href="https://git.kernel.org/torvalds/c/2c8d0bf4de73">kernel/hdlcd-bridge</a><br><i>by Marek Szyprowski</i></td>
+<td><a id="hdlcd-bridge" href="https://git.kernel.org/torvalds/c/2c8d0bf4de73">kernel/hdlcd-bridge</a><br>by Marek Szyprowski</td>
 <td>Merged for v7.5</td>
 <td>No</td>
 <td>The HDLCD driver never started, because it waited for the transmitter’s driver to register in a way that <code>adv7511</code> does not.</td>
 </tr>
 <tr>
-<td><a id="hdlcd-probe-error" href="https://git.kernel.org/torvalds/c/e388eae138aa">kernel/hdlcd-probe-error</a><br><i>by Maxime Ripard</i></td>
+<td><a id="hdlcd-probe-error" href="https://git.kernel.org/torvalds/c/e388eae138aa">kernel/hdlcd-probe-error</a><br>by Maxime Ripard</td>
 <td>Merged for v7.5</td>
 <td>No</td>
 <td>Corrects the clean-up in the first patch for when the driver fails to start.</td>
@@ -264,19 +264,19 @@ Upstream v2.16.0 can be built for the board with `PLAT=agilex5 SOCFPGA_UART_CONF
 <td>Lets Linux choose the FPGA as the source of the Ethernet PTP clock, so that the clock can follow a 10 MHz reference. The matching <a href="#dwmac-socfpga-ptp-clk-sel">Linux patch</a> is merged.</td>
 </tr>
 <tr>
-<td><a id="cmd-desc-wrap" href="https://github.com/jclark/de25-nano-debian/blob/v0.5/u-boot/tf-a-cmd-desc-wrap.patch">tf-a/cmd-desc-wrap</a><br><i>by <a href="https://github.com/A-H-Technology/nixos-fpga">nixos-fpga</a></i></td>
+<td><a id="cmd-desc-wrap" href="https://github.com/jclark/de25-nano-debian/blob/v0.5/u-boot/tf-a-cmd-desc-wrap.patch">tf-a/cmd-desc-wrap</a><br>by <a href="https://github.com/A-H-Technology/nixos-fpga">nixos-fpga</a></td>
 <td>TBD</td>
 <td>Yes</td>
 <td>When Linux reads the sensors while an FPGA design is being loaded, TF-A can stop finding free slots in its queue, causing all subsequent SDM requests to fail until reset.</td>
 </tr>
 <tr>
-<td><a id="async-poll-pending" href="https://github.com/altera-fpga/arm-trusted-firmware/commit/6152b407e420">tf-a/async-poll-pending</a><br><i>by Tze Yee Ng, Altera</i></td>
+<td><a id="async-poll-pending" href="https://github.com/altera-fpga/arm-trusted-firmware/commit/6152b407e420">tf-a/async-poll-pending</a><br>by Tze Yee Ng, Altera</td>
 <td>TBD</td>
 <td>Yes, from Altera</td>
 <td>If the SDM has not answered yet, TF-A reports an error to Linux instead of saying so, and the sensor reading fails.</td>
 </tr>
 <tr>
-<td><a id="doorbell-race" href="https://github.com/altera-fpga/arm-trusted-firmware/commit/8449fe93cd15">tf-a/doorbell-race</a><br><i>by Jit Loon Lim, Altera</i></td>
+<td><a id="doorbell-race" href="https://github.com/altera-fpga/arm-trusted-firmware/commit/8449fe93cd15">tf-a/doorbell-race</a><br>by Jit Loon Lim, Altera</td>
 <td>TBD</td>
 <td>Yes, from Altera</td>
 <td>Fixes a race in which a request to the SDM could time out or lose its reply.</td>
