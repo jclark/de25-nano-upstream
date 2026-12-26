@@ -160,8 +160,8 @@ U-Boot's `next` branch already has support for the board; the patches below fix 
 <td>Some SD cards fail to initialise, because a timing value is written to the wrong register.</td>
 </tr>
 <tr>
-<td><a id="mmc-uhs-disable" href="https://lore.kernel.org/u-boot/20261223113848.2638824-1-jjc@jclark.com/">u-boot/mmc-uhs-disable</a></td>
-<td>Submitted on 2026-12-23</td>
+<td><a id="mmc-uhs-disable" href="https://lore.kernel.org/u-boot/20261226095253.3047698-1-jjc@jclark.com/">u-boot/mmc-uhs-disable</a></td>
+<td>Submitted on 2026-12-26</td>
 <td>No</td>
 <td>Reads from the SD card fail intermittently in the fast UHS modes, and the board often does not boot. Altera’s own configuration for the board turns these modes off too.</td>
 </tr>
@@ -197,10 +197,10 @@ U-Boot's `next` branch already has support for the board; the patches below fix 
 <td>An upstream SPL cannot load the rest of U-Boot from the SD card. The first patch connects the SD controller to its pins, and the second lets it load TF-A into secure memory.</td>
 </tr>
 <tr>
-<td><a id="mmc-spl-uhs-disable" href="https://github.com/jclark/u-boot/tree/mmc-spl-uhs-disable/next">u-boot/mmc-spl-uhs-disable</a></td>
-<td>Not yet sent: ready</td>
+<td><a id="mmc-spl-uhs-disable" href="https://lore.kernel.org/u-boot/20261226095253.3047698-1-jjc@jclark.com/">u-boot/mmc-spl-uhs-disable</a></td>
+<td>Submitted on 2026-12-26</td>
 <td>No</td>
-<td>The same change as for U-Boot itself above, in the SPL. The two will be sent together as version 2.</td>
+<td>The same change as for U-Boot itself above, in the SPL. The two were sent together as version 2.</td>
 </tr>
 <tr><th colspan="4" align="left">Flash access</th></tr>
 <tr>
