@@ -308,28 +308,28 @@ Upstream v2.16.0 can be built for the board with `PLAT=agilex5 SOCFPGA_UART_CONF
 <tr>
 <td><a id="agilex-timeout" href="https://github.com/trabucayre/openFPGALoader/pull/802">openfpgaloader/agilex-timeout</a></td>
 <td>Submitted on 2026-12-26</td>
-<td>Loading an image gave up too early, because the limit on waiting for the Secure Device Manager (SDM) was a number of polls instead of a time.</td>
+<td>Loading an image gives up too early, because the limit on waiting for the Secure Device Manager (SDM) is a number of polls instead of a time.</td>
 </tr>
 <tr><th colspan="3" align="left">Other fixes</th></tr>
 <tr>
 <td><a id="agilex-flow-width" href="https://github.com/trabucayre/openFPGALoader/pull/803">openfpgaloader/agilex-flow-width</a></td>
 <td>Submitted on 2026-12-26</td>
-<td>The first flow control request was 3 bits too short, so it was misaligned.</td>
+<td>The first flow control request is 3 bits too short, so it is misaligned.</td>
 </tr>
 <tr>
 <td><a id="agilex-verbose" href="https://github.com/trabucayre/openFPGALoader/pull/804">openfpgaloader/agilex-verbose</a></td>
 <td>Submitted on 2026-12-26</td>
-<td>With the verbose option, the bits of each byte in the image were reversed.</td>
+<td>With the verbose option, the bits of each byte in the image are reversed.</td>
 </tr>
 <tr>
 <td><a id="agilex-program-error" href="https://github.com/trabucayre/openFPGALoader/pull/805">openfpgaloader/agilex-program-error</a></td>
 <td>Submitted on 2026-12-26</td>
-<td>The command reported success even when programming had failed.</td>
+<td>The command reports success even when programming has failed.</td>
 </tr>
 <tr>
 <td><a id="agilex-poll-tdi" href="https://github.com/trabucayre/openFPGALoader/pull/806">openfpgaloader/agilex-poll-tdi</a></td>
 <td>Submitted on 2026-12-26</td>
-<td>Programming through the <code>remote-bitbang</code> interface crashed with a null pointer.</td>
+<td>Programming through the <code>remote-bitbang</code> interface crashes with a null pointer.</td>
 </tr>
 </tbody>
 </table>
