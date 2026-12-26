@@ -1,21 +1,27 @@
 # DE25-Nano upstreaming
 
-Patches to make the [Terasic DE25-Nano](https://www.terasic.com.tw/) (Altera Agilex 5 SoC FPGA) work with
-upstream Linux, U-Boot and TF-A, and so with standard distributions such as Fedora.
-They come from [de25-nano-debian](https://github.com/jclark/de25-nano-debian),
-a Debian system for the board with its own [FPGA image](#fpga-image), which you can install now.
+I have been working to get the [Terasic DE25-Nano](https://www.terasic.com.tw/) (Altera Agilex 5 SoC FPGA) well supported upstream, so that it can run mainline software and standard Linux distributions. This page tracks the status of that work across:
 
-Status on 25 December 2026:
-[Kernel](#kernel) · [U-Boot](#u-boot) · [TF-A](#tf-a) · [Fedora](#fedora) · [FPGA image](#fpga-image)
+- [Linux kernel](#kernel) — device tree, reliability fixes, Ethernet PTP timing, flash access and HDMI
+- [U-Boot](#u-boot) — SD card and EFI booting, flash access and replacing the first-stage loader (SPL)
+- [TF-A](#tf-a) — Ethernet PTP clock selection and Secure Device Manager (SDM) fixes
+- [Fedora](#fedora) — packaging changes needed for a stock Fedora image to boot on a board with its factory flash
+
+This work is used by [de25-nano-debian](https://github.com/jclark/de25-nano-debian), which puts everything together into a convenient-to-use Debian image and APT repository that you can install now. Because much of the board's hardware is wired to the FPGA, making full use of it also needs an [FPGA image](#fpga-image); `de25-nano-debian` includes one built to work with these upstream drivers.
+
+Patches listed below are by me unless marked otherwise.
 
 ## Kernel
 
 The board's device tree is merged for Linux 7.5.
 All of these patches except the ones marked "No" are on the branch
-[`de25-nano-mainline/v7.4`](https://github.com/jclark/linux/tree/de25-nano-mainline/v7.4), which our APT kernel is built from.
+[`de25-nano-mainline/v7.4`](https://github.com/jclark/linux/tree/de25-nano-mainline/v7.4), which the APT kernel is built from.
 
 <table>
-<tr><th width="24%">Patch</th><th width="13%">Upstream</th><th width="11%">In our APT repo</th><th width="52%">What it does</th></tr>
+<thead valign="bottom">
+<tr><th width="24%">Patch</th><th width="13%">Upstream status</th><th width="11%">In the APT repo</th><th width="52%">What it does</th></tr>
+</thead>
+<tbody valign="baseline">
 <tr><th colspan="4" align="left">Needed to boot</th></tr>
 <tr>
 <td><a id="de25-nano-dts" href="https://lore.kernel.org/r/20261126-de25-nano-v2-0-02e43ba72681@gmail.com">kernel/de25-nano-dts</a><br><i>by Alexandra Østermark</i></td>
@@ -62,7 +68,7 @@ All of these patches except the ones marked "No" are on the branch
 <td>Turning off a PPS output left it producing about 15 pulses a second.</td>
 </tr>
 <tr>
-<td><a id="stmmac-xgmac-extts" href="https://lore.kernel.org/r/cover.1797505982.git.jjc@jclark.com">kernel/stmmac-xgmac-extts</a><br><i>by James Clark and Zxyan Zhu</i></td>
+<td><a id="stmmac-xgmac-extts" href="https://lore.kernel.org/r/cover.1797505982.git.jjc@jclark.com">kernel/stmmac-xgmac-extts</a><br><i>by Zxyan Zhu and me</i></td>
 <td>Merged for v7.5</td>
 <td>Yes</td>
 <td>External timestamps could be requested but never arrived. With these patches the Ethernet clock can timestamp a PPS signal in hardware.</td>
@@ -129,16 +135,20 @@ All of these patches except the ones marked "No" are on the branch
 <td>No</td>
 <td>Corrects the clean-up in the first patch for when the driver fails to start.</td>
 </tr>
+</tbody>
 </table>
 
 ## U-Boot
 
 U-Boot's `next` branch already supports the board. These patches fix problems found when using it.
 All of them are on the branch [`de25-nano-mainline/next`](https://github.com/jclark/u-boot/tree/de25-nano-mainline/next).
-Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of these problems.
+The APT package still uses Terasic's U-Boot 2025.01, which does not have all of these problems.
 
 <table>
-<tr><th width="24%">Patch</th><th width="13%">Upstream</th><th width="11%">In our APT repo</th><th width="52%">What it does</th></tr>
+<thead valign="bottom">
+<tr><th width="24%">Patch</th><th width="13%">Upstream status</th><th width="11%">In the APT repo</th><th width="52%">What it does</th></tr>
+</thead>
+<tbody valign="baseline">
 <tr><th colspan="4" align="left">Needed to boot from an SD card with factory flash</th></tr>
 <tr>
 <td><a id="agilex5-spl-handoff" href="https://github.com/jclark/u-boot/tree/agilex5-spl-handoff/next">u-boot/agilex5-spl-handoff</a></td>
@@ -148,13 +158,13 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 </tr>
 <tr>
 <td><a id="agilex-sd-dll" href="https://lore.kernel.org/u-boot/20261223113843.2638781-1-jjc@jclark.com/">u-boot/agilex-sd-dll</a></td>
-<td>In review since 23 Dec</td>
+<td>Submitted on 2026-12-23</td>
 <td>No</td>
 <td>Some SD cards fail to initialise, because a timing value is written to the wrong register.</td>
 </tr>
 <tr>
 <td><a id="mmc-uhs-disable" href="https://lore.kernel.org/u-boot/20261223113848.2638824-1-jjc@jclark.com/">u-boot/mmc-uhs-disable</a></td>
-<td>In review since 23 Dec</td>
+<td>Submitted on 2026-12-23</td>
 <td>No</td>
 <td>Reads from the SD card fail intermittently in the fast UHS modes, and the board often does not boot. Altera’s own configuration for the board turns these modes off too.</td>
 </tr>
@@ -185,7 +195,7 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 <tr><th colspan="4" align="left">Needed to replace the first-stage loader (SPL) in flash as well</th></tr>
 <tr>
 <td><a id="agilex5-spl-sd" href="https://lore.kernel.org/u-boot/20261224115754.2810223-1-jjc@jclark.com/">u-boot/agilex5-spl-sd</a></td>
-<td>In review since 24 Dec</td>
+<td>Submitted on 2026-12-24</td>
 <td>No</td>
 <td>An upstream SPL cannot load the rest of U-Boot from the SD card. The first patch connects the SD controller to its pins, and the second lets it load TF-A into secure memory.</td>
 </tr>
@@ -198,7 +208,7 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 <tr><th colspan="4" align="left">Flash access</th></tr>
 <tr>
 <td><a id="cadence-qspi-phy-config" href="https://lore.kernel.org/u-boot/20261223113857.2638904-1-jjc@jclark.com/">u-boot/cadence-qspi-phy-config</a></td>
-<td>In review since 23 Dec</td>
+<td>Submitted on 2026-12-23</td>
 <td>No</td>
 <td>With a flash image that gives the SoC access to the flash, U-Boot crashes and resets the board. A recent change to the driver writes to a register that Agilex 5 does not have.</td>
 </tr>
@@ -217,7 +227,7 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 <tr><th colspan="4" align="left">Other fixes</th></tr>
 <tr>
 <td><a id="de25-nano-hps-led" href="https://lore.kernel.org/u-boot/20261223113853.2638863-1-jjc@jclark.com/">u-boot/de25-nano-hps-led</a></td>
-<td>In review since 23 Dec</td>
+<td>Submitted on 2026-12-23</td>
 <td>Earlier version</td>
 <td>The device tree described three LEDs of a different board. This describes the one that the DE25-Nano has.</td>
 </tr>
@@ -225,7 +235,7 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 <td><a id="de25-nano-phy-address" href="https://github.com/jclark/u-boot/tree/de25-nano-phy-address/next">u-boot/de25-nano-phy-address</a></td>
 <td>TBD</td>
 <td>Earlier version</td>
-<td>On some resets the Ethernet PHY answers at address 0 instead of 1, and Linux has no network. U-Boot finds the PHY and tells Linux where it is. We have seen this on one of our two boards, and are gathering more evidence about the cause.</td>
+<td>On some resets the Ethernet PHY answers at address 0 instead of 1, and Linux has no network. U-Boot finds the PHY and tells Linux where it is. I have seen this on one of my two boards, and am gathering more evidence about the cause.</td>
 </tr>
 <tr>
 <td><a id="gpt-partitions" href="https://github.com/jclark/u-boot/tree/gpt-partitions/next">u-boot/gpt-partitions</a></td>
@@ -239,19 +249,23 @@ Our APT package still uses Terasic's U-Boot 2025.01, which does not have all of 
 <td>No</td>
 <td>The default kernel command line is for a different board, and uses only one CPU. Distributions normally replace it.</td>
 </tr>
+</tbody>
 </table>
 
 ## TF-A
 
 Upstream v2.16.0 can be built for this board with `PLAT=agilex5 SOCFPGA_UART_CONFIG=1`.
-We have run it with these four patches, but not yet without them. They should not be needed just to boot.
-Our APT package still uses Altera's 2.15.0 branch.
+I have run it with these four patches, but not yet without them. They should not be needed just to boot.
+The APT package still uses Altera's 2.15.0 branch.
 
 <table>
-<tr><th width="24%">Patch</th><th width="13%">Upstream</th><th width="11%">In our APT repo</th><th width="52%">What it does</th></tr>
+<thead valign="bottom">
+<tr><th width="24%">Patch</th><th width="13%">Upstream status</th><th width="11%">In the APT repo</th><th width="52%">What it does</th></tr>
+</thead>
+<tbody valign="baseline">
 <tr>
 <td><a id="agilex5-tsn-global" href="https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/57900">tf-a/agilex5-tsn-global</a></td>
-<td>In review since 13 Dec</td>
+<td>Submitted on 2026-12-13</td>
 <td>Yes</td>
 <td>Lets Linux choose the FPGA as the source of the Ethernet PTP clock, so that the clock can follow a 10 MHz reference. The matching <a href="#dwmac-socfpga-ptp-clk-sel">Linux patch</a> is merged.</td>
 </tr>
@@ -273,14 +287,15 @@ Our APT package still uses Altera's 2.15.0 branch.
 <td>Yes, from Altera</td>
 <td>Fixes a race in which a request to the SDM could time out or lose its reply.</td>
 </tr>
+</tbody>
 </table>
 
 ## Fedora
 
 The aim is for a stock Fedora image to boot on a board with its factory flash.
 Fedora 45 Minimal has booted from an SD card through its own EFI loader and GRUB,
-with our kernel, U-Boot, TF-A and flash image.
-We have not yet tested it with the factory flash image or with a kernel in Fedora's configuration.
+with my kernel, U-Boot, TF-A and flash image.
+I have not yet tested it with the factory flash image or with a kernel in Fedora's configuration.
 Nothing has been requested from Fedora yet.
 
 | Package | Change needed | Depends on |
@@ -293,7 +308,7 @@ Nothing has been requested from Fedora yet.
 ## FPGA image
 
 Much of the board's hardware is wired to the FPGA, so Linux needs an FPGA design to use it.
-[Ours](https://github.com/jclark/de25-nano-debian/blob/main/fpga/README.md) is based on Altera's
+[My image](https://github.com/jclark/de25-nano-debian/blob/main/fpga/README.md) is based on Altera's
 [baseline design](https://github.com/altera-fpga/agilex5-ed-hps-baseline) for the board, and adds:
 
 - UART, I2C and PPS signals on the 40-pin GPIO headers
@@ -304,10 +319,3 @@ Much of the board's hardware is wired to the FPGA, so Linux needs an FPGA design
 Next is an HDMI display controller compatible with Arm's HDLCD, which the kernel already has a driver for.
 It chooses its mode from what the monitor supports, up to 1080p60, and keeps its frame buffers in the FPGA's own memory.
 It works on the board and is on the [`hdlcd` branch](https://github.com/jclark/de25-nano-debian/blob/hdlcd/plan/hdlcd.md), but not in a release yet.
-
-## Notes
-
-- Patches are by James Clark unless marked. The name links to the upstream commit or posting if there is one, otherwise to our branch or source.
-- **Accepted** means in a maintainer's tree, on its way to the main tree.
-- **TBD** means that how, or whether, to take it upstream has not been decided.
-- **Earlier version** means that our APT package has an earlier patch for the same purpose.
