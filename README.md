@@ -1,6 +1,6 @@
 # DE25-Nano upstreaming
 
-I have been working to get the [Terasic DE25-Nano](https://www.terasic.com.tw/) (Altera Agilex 5 SoC FPGA) well supported upstream, so that it can run mainline software and standard Linux distributions. This page tracks the status of that work across:
+I have been working to get the [Terasic DE25-Nano](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1384) (Altera Agilex 5 SoC FPGA) well supported upstream, so that it can run mainline software and standard Linux distributions. This page tracks the status of that work across:
 
 - [Linux kernel](#kernel) — device tree, reliability fixes, Ethernet PTP timing, flash access and HDMI
 - [U-Boot](#u-boot) — SD card and EFI booting, flash access and replacing the first-stage loader (SPL)
