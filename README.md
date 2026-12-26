@@ -211,7 +211,7 @@ U-Boot's `next` branch already has support for the board; the patches below fix 
 </tr>
 <tr>
 <td><a id="socfpga-sdm-flash" href="https://github.com/jclark/u-boot/tree/socfpga-sdm-flash/next">u-boot/socfpga-sdm-flash</a></td>
-<td>Not yet sent: in progress</td>
+<td>Not yet sent: ready</td>
 <td>Earlier version</td>
 <td>Lets owners back up and update a factory board’s flash from U-Boot, without JTAG or Altera’s tools.</td>
 </tr>
