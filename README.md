@@ -148,8 +148,8 @@ U-Boot's `next` branch already has support for the board; the patches below fix 
 <tbody valign="baseline">
 <tr><th colspan="4" align="left">Needed to boot from an SD card with factory flash</th></tr>
 <tr>
-<td><a id="agilex5-spl-handoff" href="https://github.com/jclark/u-boot/tree/agilex5-spl-handoff/next">u-boot/agilex5-spl-handoff</a></td>
-<td>Not yet sent: ready</td>
+<td><a id="agilex5-spl-handoff" href="https://lore.kernel.org/u-boot/20261228112833.863272-1-jjc@jclark.com/">u-boot/agilex5-spl-handoff</a></td>
+<td>Submitted on 2026-12-28</td>
 <td>Yes, from Terasic</td>
 <td>The SPL in flash passes on the size of the memory at a fixed address. Upstream U-Boot looks for it at a different address from the one that Terasic’s SPL uses.</td>
 </tr>
@@ -166,14 +166,14 @@ U-Boot's `next` branch already has support for the board; the patches below fix 
 <td>Reads from the SD card fail intermittently in the fast UHS modes, and the board often does not boot. Altera’s own configuration for the board turns these modes off too.</td>
 </tr>
 <tr>
-<td><a id="socfpga-qspi-ownership" href="https://github.com/jclark/u-boot/tree/socfpga-qspi-ownership/next">u-boot/socfpga-qspi-ownership</a></td>
-<td>Not yet sent: ready</td>
+<td><a id="socfpga-qspi-ownership" href="https://lore.kernel.org/u-boot/20261228112828.863246-1-jjc@jclark.com/">u-boot/socfpga-qspi-ownership</a></td>
+<td>Submitted on 2026-12-28</td>
 <td>Earlier version</td>
 <td>With the factory flash image, the Secure Device Manager (SDM) keeps exclusive ownership of the flash, causing U-Boot to crash if it touches the flash controller. This makes U-Boot leave the controller alone.</td>
 </tr>
 <tr>
-<td><a id="agilex5-efi-loader" href="https://github.com/jclark/u-boot/tree/agilex5-efi-loader/next">u-boot/agilex5-efi-loader</a></td>
-<td>Not yet sent: ready</td>
+<td><a id="agilex5-efi-loader" href="https://lore.kernel.org/u-boot/20261228112837.863300-1-jjc@jclark.com/">u-boot/agilex5-efi-loader</a></td>
+<td>Submitted on 2026-12-28</td>
 <td>No</td>
 <td>Fedora and many other distributions start through EFI, which is turned off for this board.</td>
 </tr>
