@@ -318,7 +318,7 @@ Upstream v2.16.0 can be built for the board with `PLAT=agilex5 SOCFPGA_UART_CONF
 </tr>
 <tr>
 <td><a id="agilex-verbose" href="https://github.com/trabucayre/openFPGALoader/pull/804">openfpgaloader/agilex-verbose</a></td>
-<td>Submitted on 2026-12-26</td>
+<td>Merged</td>
 <td>With the verbose option, the bits of each byte in the image are reversed.</td>
 </tr>
 <tr>
